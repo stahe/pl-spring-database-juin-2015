@@ -1,0 +1,1306 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Zarządzanie relacyjną bazą danych za pomocą ekosystemu Spring">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/pl-spring-database-juin-2015/wprowadzenie.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="wprowadzenie-do-frameworka-spring.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>1. Wprowadzenie - Zarządzanie relacyjną bazą danych za pomocą ekosystemu Spring</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Zarządzanie relacyjną bazą danych za pomocą ekosystemu Spring";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-wprowadzenie" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Zarządzanie relacyjną bazą danych za pomocą ekosystemu Spring" class="md-header__button md-logo" aria-label="Zarządzanie relacyjną bazą danych za pomocą ekosystemu Spring" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Zarządzanie relacyjną bazą danych za pomocą ekosystemu Spring
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Wprowadzenie
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb ciemny"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb ciemny" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Przełącz na tryb jasny"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Przełącz na tryb jasny" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/pl-spring-database-juin-2015" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Zarządzanie relacyjną bazą danych za pomocą ekosystemu Spring" class="md-nav__button md-logo" aria-label="Zarządzanie relacyjną bazą danych za pomocą ekosystemu Spring" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Zarządzanie relacyjną bazą danych za pomocą ekosystemu Spring
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/pl-spring-database-juin-2015" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Witamy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Wprowadzenie
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="wprowadzenie.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Wprowadzenie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-contenu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Contenu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-wykorzystane-narzedzia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Wykorzystane narzędzia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-przykady" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. Przykłady
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie-do-frameworka-spring.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Wprowadzenie do frameworka Spring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie-do-api-jdbc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Wprowadzenie do API JDBC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie-do-spring-jdbc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Wprowadzenie do Spring JDBC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie-do-spring-data-jpa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Wprowadzenie do Spring Data JPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="spring-data-jpa-hibernate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Spring Data JPA Hibernate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="spring-data-jpa-eclipselink.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Spring Data JPA EclipseLink
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="spring-data-jpa-openjpa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Spring Data JPA OpenJpa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="generowanie-baz-danych-na-podstawie-encji-jpa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Generowanie baz danych na podstawie encji JPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="oracle-express-11g-release-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Oracle Express 11g release 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="postgresql-94.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. PostgreSQL 9.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ibm-db2-express-c-105.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. IBM DB2 Express-C 10.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sql-server-2014.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. SQL Server 2014
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="firebird-254.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Firebird 2.5.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wydajnosc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Wydajność
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wprowadzenie-do-springa-mvc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Wprowadzenie do Springa MVC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="udostepnianie-bazy-danych-w-sieci.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Udostępnianie bazy danych w sieci
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="klient-zaprogramowany-dla-serwisu-internetowego--json.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Klient zaprogramowany dla serwisu internetowego / jSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="zabezpieczanie-dostepu-do-serwisu-internetowego-za-pomoca-spring-security.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Zabezpieczanie dostępu do serwisu internetowego za pomocą Spring Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="zabezpieczenie-serwisu-internetowego-zapewniajacego-dostep-do-bazy-danych-dbproduitscategories.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Zabezpieczenie serwisu internetowego zapewniającego dostęp do bazy danych [dbproduitscategories]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="zarzadzanie-dostepem-miedzydomenowym.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Zarządzanie dostępem międzydomenowym
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wnioski.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Wnioski
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="zalaczniki.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Załączniki
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading261305838046689" name="refheading261305838046689" class="odt-bookmark-anchor"></span></p>
+<h1 id="1-wprowadzenie">1. <span style="color: #365f91">Wprowadzenie</span></h1>
+<p>Plik PDF tego dokumentu jest dostępny pod adresem |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQCBecNzh3lHTItsKpGvlYu9AU5CUUdUMCoBJLEgAj4yTcA?e=OoMH3R">TUTAJ</a>|.</p>
+<p>Przykłady zawarte w tym dokumencie są dostępne pod adresem |<a href="https://1drv.ms/u/c/f53a919f43d27eb5/IQCxCAeGD84ISJaB8ECEumfbAb9qX4YxbgWBn3tI95pWU7Q?e=1rYu6E">TUTAJ</a>|.</p>
+<p><span id="refheading1051242082896917" name="refheading1051242082896917" class="odt-bookmark-anchor"></span></p>
+<h2 id="11-contenu">1.1. <span style="color: #4f81bd">Contenu</span></h2>
+<p>W niniejszym dokumencie zamierzamy przeanalizować różne konfiguracje eksploatacji bazy danych. Rozważmy następującą architekturę warstwową:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000007080000017A09403716.png" width="680" height="143" style="display:inline-block; margin:4px;width:17.999cm;height:3.778cm;" class="odt-zoomable" data-zoom-src="images/10000000000007080000017A09403716.png" /></td></tr></table>
+
+<p>Przebieg wykonania przebiega od lewej do prawej:</p>
+<ul>
+<li>jako pierwsza wykonywana jest jedna z klas warstwy [ui] (Use Interface). Klasa ta utworzy instancje warstw [metier] i [dao]. Jeśli warstwa [ui] jest interfejsem graficznym, czeka następnie na działania użytkownika. Działanie użytkownika może spowodować wykonanie metod we wszystkich warstwach architektury, aż do bazy danych. Wynik tych operacji jest przedstawiany użytkownikowi w takiej czy innej formie;</li>
+</ul>
+<p>Rola poszczególnych warstw mogłaby wyglądać następująco:</p>
+<ul>
+<li>warstwa [JDBC] (Java DataBase Connectivity) stanowi uniwersalny interfejs dostępu do baz danych. Zawsze udostępnia ten sam interfejs warstwie [DAO]. W przypadku zmiany warstwy SGBD wystarczy zmienić sterownik JDBC. Warstwa [DAO] pozostaje niezmieniona, o ile przestrzegano określonych zasad. Trudno jest jednak zapewnić 100% przenośności między wersjami SGBD, ponieważ często zawierają one znaczną część zastrzeżonego kodu SQL, którego trudno zignorować, ponieważ często zapewnia on wzrost wydajności. Gdy tylko zastosuje się zastrzeżony kod SQL, przenoszenie między wersjami SGBD nie jest już możliwe. Ponadto wersje SGBD często charakteryzują się odmiennymi zasadami automatycznego generowania kluczy głównych oraz różnymi słowami zastrzeżonymi w poszczególnych wersjach. W niniejszym dokumencie udało się jednak przenieść badaną architekturę JDBC na sześć różnych instancji SGBD, przyjmując, że dla każdej z nich istnieje osobny projekt konfiguracyjny;</li>
+<li>warstwa [DAO] udostępnia interfejs dostępu do danych konkretnej wykorzystywanej bazy danych (należy odróżnić ją od interfejsu JDBC, który udostępnia metody obowiązujące dla wszystkich instancji SGBD);</li>
+<li>warstwa [métier] realizuje reguły zarządzania lub reguły biznesowe aplikacji.<ul>
+<li>Jako dane wejściowe wykorzystuje dane pochodzące z bazy danych za pośrednictwem warstwy [dao] i/lub dane od użytkownika przekazywane jej przez warstwę [ui];</li>
+<li>generuje dane, które może zapisać w bazie danych za pośrednictwem warstwy [dao] i/lub przekazać z powrotem do warstwy [ui], która ją wywołała, w celu wyświetlenia użytkownikowi;</li>
+</ul>
+</li>
+<li>warstwa [ui] jest warstwą, która wykonuje działania użytkownika i zwraca mu ich wyniki;</li>
+</ul>
+<p>W powyższym przykładzie warstwa [DAO] wysyła żądania SQL do warstwy [JDBC] w celu wykonania w warstwie SGBD. Od kilku lat (od 2006 r.) architektura ta może ewoluować w następujący sposób:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006FE000001774C207100.png" width="680" height="143" style="display:inline-block; margin:4px;width:17.999cm;height:3.771cm;" class="odt-zoomable" data-zoom-src="images/10000000000006FE000001774C207100.png" /></td></tr></table>
+
+<p>Obecnie to warstwa JPA (Java Persistence API) wysyła zapytania SQL do warstwy JDBC i odbiera od niej wyniki. Warstwa [JPA] udostępnia warstwie [DAO] operacje służące do zapisywania, modyfikowania, usuwania i pobierania obiektów. Warstwa [DAO] nie wysyła już poleceń SQL. To podejście jest bardziej przenośne, ponieważ implementacje JPA obsługują różnice w stosunku do SGBD, ale jest ono wolniejsze niż technologia JDBC. Przeprowadzimy testy wydajności, aby to wykazać. Technologia JPA formalizuje pracę wykonaną przez framework Hibernate [http://hibernate.org/] wiele lat temu.</p>
+<p>Przeanalizujemy dwie warstwy [DAO] w jednej z dwóch następujących architektur:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006E4000001759C9090B7.png" width="680" height="144" style="display:inline-block; margin:4px;width:17.999cm;height:3.806cm;" class="odt-zoomable" data-zoom-src="images/10000000000006E4000001759C9090B7.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006E10000016947159BE8.png" width="680" height="139" style="display:inline-block; margin:4px;width:17.999cm;height:3.69cm;" class="odt-zoomable" data-zoom-src="images/10000000000006E10000016947159BE8.png" /></td></tr></table>
+
+<p>Warunkiem będzie, aby warstwy [DAO1] i [DAO2] implementowały ten sam interfejs [IDAO]. Dzięki temu test [JUnitTestsDao] będzie taki sam dla obu konfiguracji i pozwoli nam porównać wydajność. Warstwa [DAO1] zostanie zaimplementowana przy użyciu <strong>Spring JDBC,</strong> a warstwa [DAO2] przy użyciu <strong>Spring JPA</strong>;</p>
+<p>Po wykonaniu tych czynności udostępnimy interfejs [IDAO] w sieci w następujący sposób:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006B7000003C06070A4E3.png" width="680" height="380" style="display:inline-block; margin:4px;width:17.999cm;height:10.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000006B7000003C06070A4E3.png" /></td></tr></table>
+
+<ul>
+<li>w przypadku [1] warstwa [IDAO] jest udostępniana w sieci WWW za pośrednictwem warstwy internetowej [2] zaimplementowanej przez <strong>Spring MVC</strong>. To właśnie interfejs [IDAO] jest udostępniany, a my stworzymy dwie wersje usługi internetowej w zależności od tego, czy interfejs ten jest zaimplementowany w architekturze [DAO-JDBC], czy [DAO-JPA-JDBC];</li>
+<li>W warstwie [B] klient zdalny korzysta z interfejsów URL udostępnianych przez serwis internetowy, które zapewniają dostęp do metod warstwy [IDAO-serveur]. Zadbamy o to, aby warstwa [DAO-Client] [3] implementowała interfejs [IDAO-serveur] [1]. Umożliwi nam to wykorzystanie tego samego testu [JUnitTestsDao], który został już dwukrotnie użyty w [4];</li>
+<li>w [3] warstwa [DAO-client] zostanie zaimplementowana przy użyciu <strong>Springa RestTemplate</strong>;</li>
+</ul>
+<p>Po wykonaniu tych czynności zabezpieczymy dostęp do serwisu internetowego:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000071B000003E52277B936.png" width="680" height="373" style="display:inline-block; margin:4px;width:17.999cm;height:9.865cm;" class="odt-zoomable" data-zoom-src="images/100000000000071B000003E52277B936.png" /></td></tr></table>
+
+<ul>
+<li>w [5] żądanie klienta HTTP przechodzi przez warstwę uwierzytelniania zaimplementowaną przy użyciu <strong>Spring Security</strong>;</li>
+</ul>
+<p>Po wykonaniu tej czynności przekształcimy poprzednią architekturę w następującą:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006EE000003F3B5665B26.png" width="680" height="388" style="display:inline-block; margin:4px;width:17.999cm;height:10.257cm;" class="odt-zoomable" data-zoom-src="images/10000000000006EE000003F3B5665B26.png" /></td></tr></table>
+
+<ul>
+<li>w [3] aplikacja kliencka sama w sobie jest aplikacją internetową. Będzie ona wyświetlać formularz [5] umożliwiający wysyłanie zapytań do URL zabezpieczonej usługi internetowej. Dostęp do zabezpieczonej usługi internetowej HTTP będzie realizowany za pośrednictwem warstwy [DAO-client-js] zaimplementowanej w języku JavaScript. Architektura ta wykorzystuje tzw. żądania międzydomenowe:<ul>
+<li>serwis internetowy [2] udostępnia URL w postaci [http://machine1:port1/];</li>
+<li>klientowa aplikacja internetowa [3] jest pobierana z serwera URL lub [http://machine2:port2/]. Jeśli [http://machine2:port2/] nie jest identyczny z [http://machine1:port1/] (ta sama maszyna, ten sam port), wówczas przeglądarka klienta zablokuje wywołania HTTP z warstwy [DAO-client-js]. Aby rozwiązać ten problem, serwis internetowy musi zezwolić na żądania międzydomenowe. Zobaczymy, jak to zrobić;</li>
+</ul>
+</li>
+</ul>
+<p>Przedstawione projekty zostały przetestowane z następującymi sześcioma instancjami SGBD:</p>
+<ul>
+<li>MySQL 5 Community Edition;</li>
+<li>SQL Server 2014 Express;</li>
+<li>PostgreSQL 9.4;</li>
+<li>Oracle Express 11g wersja 2;</li>
+<li>IBM DB2 Express-C 10.5;</li>
+<li>Firebird 2.5.4;</li>
+</ul>
+<p>Dla każdego z tych SGBD opracowano cztery różne warstwy [DAO]:</p>
+<ul>
+<li>warstwę zaimplementowaną przy użyciu Springa JDBC;</li>
+<li>warstwę zaimplementowaną przy użyciu Spring JPA oraz dostawcy JPA Hibernate;</li>
+<li>warstwa zaimplementowana przy użyciu Springa JPA oraz dostawcy JPA EclipseLink;</li>
+<li>warstwa zaimplementowana przy użyciu Springa JPA oraz dostawcy JPA i OpenJPA;</li>
+</ul>
+<p>Przedstawiono tu zatem zestaw dwudziestu czterech różnych konfiguracji. Dołożono dużych starań, aby uprościć kod:</p>
+<ul>
+<li>większość kodu została napisana tylko raz. Opiera się on na dwóch projektach konfiguracyjnych Maven:<ul>
+<li>jeden konfiguruje warstwę JDBC;</li>
+<li>drugi konfiguruje warstwę JPA;</li>
+</ul>
+</li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006F900000158D2400553.png" width="680" height="131" style="display:inline-block; margin:4px;width:17.999cm;height:3.468cm;" class="odt-zoomable" data-zoom-src="images/10000000000006F900000158D2400553.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006F00000016107BC0901.png" width="680" height="135" style="display:inline-block; margin:4px;width:17.999cm;height:3.577cm;" class="odt-zoomable" data-zoom-src="images/10000000000006F00000016107BC0901.png" /></td></tr></table>
+
+<p>Projekt konfiguracyjny Maven dla warstwy JDBC [1] konkretnego SGBD składa się z dwóch elementów:</p>
+<ul>
+<li>zaimportowanie archiwum sterownika JDBC;</li>
+<li>zdefiniowanie identyfikatorów dostępu do wykorzystywanej bazy danych oraz różnych poleceń SQL, które warstwa [DAO1] będzie wysyłać do sterownika JDBC. Mimo że SQL jest standardizowany, napotkano problemy z przenoszalnością, głównie z powodu obecności w zapytaniach nazw tabel/kolumn, które okazały się być słowami kluczowymi zabronionymi w niektórych SGBD (tabela ROLES dla DB2, kolumna PASSWORD dla Firebird). Ponadto, mimo że nazwa kolumny zazwyczaj nie rozróżnia wielkości liter (wielkie/małe), napotkano problem z PostgreSQL w przypadku kolumny ID klucza głównego w tabelach. System wymagał, aby kolumna ta nosiła nazwę <em>id,</em> pisana małymi literami. Są to typowe przykłady nieoczekiwanych problemów związanych z przenoszeniem kodu;</li>
+</ul>
+<p>Trzy projekty Maven konfigurujące warstwę JPA, [2] dla konkretnego SGBD również składają się z dwóch elementów:</p>
+<ul>
+<li>import archiwum implementacji JPA;</li>
+<li>skonfigurowanie implementacji JPA wykorzystywanej dla konkretnego podłączonego SGBD. W rzeczywistości to warstwa JPA wysyła polecenia SQL do warstwy JDBC. Aby działać skutecznie, musi ona znać SGBD, aby móc wysłać do niego polecenia SQL, które ten rozpozna. Polecenia te będą mogły wykorzystywać SQL, będący właścicielem tego SGBD, a także jego szczególne cechy (typy danych, sekwencje, wyzwalacze, procedury, automatyczne generowanie kluczy głównych itp.);</li>
+</ul>
+<p>W ten sposób mamy dwadzieścia cztery projekty (4 konfiguracje × 6 SGBD) konfiguracyjne Maven, na których będą opierać się wszystkie pozostałe projekty związane z obsługą bazy danych. W powyższych schematach warstwy [DAO1] i [DAO2] oferują ten sam interfejs, dlatego 24 konfiguracje obu powyższych architektur zostaną przetestowane za pomocą jednej klasy testowej [JUnitTestsDao]. Po zweryfikowaniu tych architektur nie ma już żadnych trudności:</p>
+<ul>
+<li>projekt Maven dotyczący publikacji bazy danych w sieci opiera się na tych dwóch architekturach. Istnieje zatem również 24 możliwe konfiguracje;</li>
+<li>projekt Maven dotyczący zabezpieczenia dostępu do serwisu internetowego opiera się na poprzednim projekcie i również ma 24 możliwe konfiguracje;</li>
+<li>wreszcie projekt Maven umożliwiający żądania międzydomenowe do zabezpieczonej usługi internetowej opiera się na poprzednim projekcie i również ma 24 możliwe konfiguracje;</li>
+</ul>
+<p>Badanie przeprowadzono z wykorzystaniem SGBD, MySQL5 oraz implementacji Hibernate o numerze JPA. Następnie przeprowadzono portowanie na implementacje JPA (Eclipselink) oraz OpenJPA. Następnie dokonuje się przeniesienia do pozostałych baz danych (PostgresQL, Oracle, SQL Server, DB2, Firebird).</p>
+<p>Kurs ten jest przeznaczony dla początkujących. Wyjaśniono większość wykorzystywanych pojęć. Nie jest wymagana znajomość ani programowania baz danych, ani programowania stron internetowych. Konieczna jest jednak solidna znajomość języka SQL, ponieważ używane zapytania SQL nie są wyjaśnione.</p>
+<p>Aby zrozumieć przykłady, potrzebna jest podstawowa znajomość języka Java, którą można zdobyć na dowolnym kursie wprowadzającym do tego języka. Wystarczą dwa pierwsze rozdziały dokumentu [Introduction au langage Java]. Jest to stary dokument (z 1998 r., zaktualizowany w 2002 r.), ale zawiera podstawowe informacje. Aby uzyskać pełny kurs, można zapoznać się z obszerną książką Jeana-Marie Doudouxa [http://www.jmdoudoux.fr/java].</p>
+<p><strong>Niniejszy dokument nie ma charakteru wyczerpującego</strong>. Ma on jedynie na celu przedstawienie metodologii oraz kodu, który można ponownie wykorzystać w podobnych kontekstach. Dokument został napisany w taki sposób, aby można go było czytać bez konieczności korzystania z komputera. Dlatego też zamieszczono w nim wiele zrzutów ekranu.</p>
+<p>Chociaż dokument ten nie obejmuje wszystkich możliwości języka Java ani wszystkich obszarów jego zastosowania, może służyć jako materiał do nauki tego języka. Jeśli początkujący czytelnik zapozna się z niniejszym dokumentem, choć nie w całości, osiągnie poziom „zaawansowanej znajomości języka Java” zarówno w zakresie posługiwania się samym językiem, jak i frameworkiem Spring. Będzie mógł wówczas kontynuować naukę języka Java, korzystając z następujących publikacji:</p>
+<ul>
+<li>[Spring MVC et Thymeleaf par l&#x27;exemple] [http://tahe.developpez.com/java/springmvc-thymeleaf], które kontynuują naukę ekosystemu Spring, przedstawiając jego gałąź „programowania internetowego MVC”;</li>
+<li>[Tutoriel AngularJS / Spring MVC] [http://tahe.developpez.com/angularjs-spring4], które przedstawia architekturę internetową typu klient/serwer, gdzie klient jest zaimplementowany przy użyciu frameworka [AngularJS], a serwer przy użyciu [Spring MVC];</li>
+<li>[Introduction à Java EE], który odchodzi od środowiska Spring na rzecz architektury internetowej opartej na JSF (Java Server Faces) oraz EJB (Enterprise Java Bean);</li>
+<li>[Introduction à la programmation des tablettes Android] [http://tahe.developpez.com/android/exemples-intellij-aa], opisujący architekturę klient-serwer, w której klientem jest tablet z systemem Android, a serwerem – usługa internetowa zaimplementowana przy użyciu Springa MVC;</li>
+</ul>
+<p><span id="refheading1224721676199047" name="refheading1224721676199047" class="odt-bookmark-anchor"></span></p>
+<h2 id="12-sources">1.2. <span style="color: #4f81bd">Sources</span></h2>
+<p>Niniejszy dokument opiera się na dwóch głównych źródłach:</p>
+<ul>
+<li>[ref1]<span id="ref1" name="ref1" class="odt-bookmark-anchor"></span> : od [Spring MVC et Thymeleaf par l&#x27;exemple] do URL i [http://tahe.developpez.com/java/springmvc-thymeleaf/]. Niniejszy dokument wykorzystuje, w oparciu o inną bazę danych, pracę wykonaną i przedstawioną w dokumencie [ref1]. Po prostu wyrywa ją z kontekstu programowania internetowego z wykorzystaniem Springa (MVC). Ponieważ uznałem, że kod i metodologia wykorzystane w [ref1] do udostępnienia bazy danych w sieci są nadające się do ponownego wykorzystania, postanowiłem stworzyć z nich osobny dokument;</li>
+<li>[ref2]<span id="ref2" name="ref2" class="odt-bookmark-anchor"></span> : od [Persistance Java par la pratique] do URL i [http://tahe.developpez.com/java/jpa];</li>
+</ul>
+<p>Aby pogłębić wiedzę na temat Springa, można skorzystać z następujących materiałów:</p>
+<ul>
+<li>dokument referencyjny frameworka Spring [http://docs.spring.io/spring/docs/current/spring-framework-reference/pdf/spring-framework-reference.pdf];</li>
+<li>liczne samouczki dotyczące Springa można znaleźć pod adresem URL [http://spring.io/guides];</li>
+<li>strona internetowa [developpez.com] poświęcona frameworkowi Spring [http://spring.developpez.com/];</li>
+<li>samouczek [http://www.tutorialspoint.com/spring/spring_tutorial.pdf];</li>
+</ul>
+<p>Czytelnik, który nie ma wystarczającej wiedzy na temat SQL, może zapoznać się z podstawami dzięki publikacji [Introduction au langage SQL avec le SGBD Firebird] dostępnej pod adresem URL [http://tahe.developpez.com/divers/sql-firebird/].</p>
+<p><span id="refheading4233146869296" name="refheading4233146869296" class="odt-bookmark-anchor"></span></p>
+<h2 id="13-wykorzystane-narzedzia">1.3. <span style="color: #4f81bd">Wykorzystane narzędzia</span></h2>
+<p>Poniższe przykłady zostały przetestowane w następującym środowisku:</p>
+<ul>
+<li>komputer z systemem Windows 8.1 Pro 64-bitowym;</li>
+<li>JDK 1.8 (punkt<a href="zalaczniki.html#refheading1633352067866943"><u><span style="color: #0563c1"> 23.1</span></u></a>);</li>
+<li>IDE Spring Tool Suite 3.6.3 (punkt<a href="#refheading261305838046689"><u><span style="color: #0563c1"> 1</span></u></a>);</li>
+<li>przeglądarka Chrome (inne przeglądarki nie były używane);</li>
+<li>rozszerzenie Chrome [Advanced Rest Client] (punkt<a href="#refheading261305838046689"><u><span style="color: #0563c1"> 1</span></u></a>);</li>
+<li>SGBD MySQL 5.6 Community Edition (punkt<a href="zalaczniki.html#refheading261315838046689"><u><span style="color: #0563c1"> 23.4</span></u></a>);</li>
+<li>SGBD SQL Server 2014 Express (ustęp<a href="zalaczniki.html#refheading1255281068575470"><u><span style="color: #0563c1"> 23.9</span></u></a>);</li>
+<li>SGBD PostgreSQL 9.4 (punkt<a href="zalaczniki.html#refheading39815804107930"><u><span style="color: #0563c1"> 23.7</span></u></a>);</li>
+<li>SGBD Oracle Express 11g wersja 2 (punkt<a href="zalaczniki.html#refheading39807804107930"><u><span style="color: #0563c1"> 23.6</span></u></a>);</li>
+<li>SGBD IBM DB2 Express-C 10.5 (punkt<a href="zalaczniki.html#refheading1244581068575470"><u><span style="color: #0563c1"> 23.8</span></u></a>);</li>
+<li>SGBD Firebird 2.5.4 (punkt<a href="zalaczniki.html#refheading1255301068575470"><u><span style="color: #0563c1"> 23.10</span></u></a>);</li>
+<li>klienci EMS Manager swoich sześciu SGBD (punkt<a href="zalaczniki.html#refheading80991783410321"><u><span style="color: #0563c1"> 23.5</span></u></a>);</li>
+</ul>
+<p><strong>Uwaga na wersję 1.8</strong>. W jednym z przykładów wykorzystano metodę z pakietu Java 8.</p>
+<p>Większość przykładów to projekty Maven, które można otwierać zarówno w IDE Eclipse, IntellijIDEA, jak i w NetBeans. Poniższe zrzuty ekranu pochodzą z IDE Spring Tool Suite, odmiany środowiska Eclipse.</p>
+<p><span id="refheading2534711226231699" name="refheading2534711226231699" class="odt-bookmark-anchor"></span></p>
+<h2 id="14-przykady">1.4. <span style="color: #4f81bd">Przykłady</span></h2>
+<p>Przykłady są dostępne pod adresem URL [http://tahe.developpez.com/java/spring-database] w postaci pliku <em>zip</em> do pobrania.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006D1000001E5B81C446D.png" width="680" height="189" style="display:inline-block; margin:4px;width:17.999cm;height:5.002cm;" class="odt-zoomable" data-zoom-src="images/10000000000006D1000001E5B81C446D.png" /></td></tr></table>
+
+<ul>
+<li>w [1] znajdują się foldery z przykładami;</li>
+<li>w pliku [2], folder [spring-core] zawiera projekty szkoleniowe dotyczące Springa;</li>
+<li>w pliku [3],  folder [spring-database-config] zawiera projekty konfiguracyjne JDBC i JPA dla sześciu baz danych;</li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000715000001A4893DD878.png" width="680" height="158" style="display:inline-block; margin:4px;width:17.999cm;height:4.168cm;" class="odt-zoomable" data-zoom-src="images/1000000000000715000001A4893DD878.png" /></td></tr></table>
+
+<ul>
+<li>w [4] znajduje się konfiguracja Oracle z pliku SGBD. Znajdują się w nim trzy foldery:<ul>
+<li>[databases] zawiera skrypty SQL służące do generowania dwóch baz danych wykorzystywanych przez dokument;</li>
+<li>[jdbc-driver] zawiera sterownik Oracle o nazwie JDBC oraz skrypt instalujący go w lokalnym repozytorium Maven;</li>
+<li>[eclipse] zawiera [5] cztery projekty konfiguracyjne Oracle:<ul>
+<li>[oracle-config-jdbc] konfiguruje warstwę JDBC dostępu do SGBD;</li>
+<li>[oracle-config-jpa-hibernate] konfiguruje warstwę JPA zapewniającą dostęp do SGBD przy użyciu dostawcy JPA Hibernate;</li>
+<li>[oracle-config-jpa-eclipselink] konfiguruje warstwę JPA zapewniającą dostęp do SGBD przy użyciu dostawcy JPA Eclipselink;</li>
+<li>[oracle-config-jpa-openjpa] konfiguruje warstwę JPA dostępu do SGBD przy użyciu dostawcy JPA OpenJPA;</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>w [6] folder [eclipse config / launch configurations] zawiera konfiguracje uruchomieniowe, które użytkownik będzie mógł zaimportować do Eclipse, a następnie dostosować do własnego środowiska;</li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000746000001BCA78A493C.png" width="680" height="162" style="display:inline-block; margin:4px;width:17.999cm;height:4.292cm;" class="odt-zoomable" data-zoom-src="images/1000000000000746000001BCA78A493C.png" /></td></tr></table>
+
+<ul>
+<li>w pliku [7], folder [spring-database-generic] zawiera cały kod dostępu do SGBD, wspólny dla sześciu plików SGBD oraz trzech dostawców JPA;</li>
+<li>w [8], [spring-jdbc] zawiera cztery projekty, które obejmują API, JDBC oraz Spring JDBC;</li>
+<li>w [9], [spring-jpa / spring-jpa-generic] to projekt wykorzystujący warstwę JPA w celu uzyskania dostępu do bazy danych. Projekty [generic-create-db*] to projekty JPA umożliwiające tworzenie baz danych wykorzystywanych przez warstwę JPA;</li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000076A0000016B3E2281C5.png" width="680" height="130" style="display:inline-block; margin:4px;width:17.999cm;height:3.441cm;" class="odt-zoomable" data-zoom-src="images/100000000000076A0000016B3E2281C5.png" /></td></tr></table>
+
+<ul>
+<li>
+<p>w [10] folder [spring-webjson] zawiera projekty udostępniające bazę danych w sieci;</p>
+<ul>
+<li>[spring-webjson-server-jdbc-generic] to usługa internetowa udostępniająca bazę danych, do której dostęp zapewnia Spring JDBC;</li>
+<li>[spring-webjson-server-jpa-generic] to usługa internetowa udostępniająca bazę danych, do której dostęp zapewnia Spring JPA;</li>
+<li>[spring-webjson-client-generic] to jedyny klient umożliwiający dostęp do obu powyższych usług internetowych;</li>
+</ul>
+</li>
+<li>
+<p>w [11] folder [spring-security] zawiera projekty, które udostępniają bazę danych w sieci za pomocą bezpiecznego dostępu;</p>
+<ul>
+<li>[spring-security-server-jdbc-generic] to zabezpieczona usługa internetowa, która udostępnia bazę danych, do której dostęp zapewnia Spring JDBC;</li>
+<li>[spring-security-server-jpa-generic] to zabezpieczona usługa internetowa udostępniająca bazę danych, do której dostęp zapewnia Spring JPA;</li>
+<li>[spring-security-client-generic] to jedyny klient umożliwiający dostęp do obu powyższych zabezpieczonych usług internetowych;</li>
+</ul>
+</li>
+<li>
+<p>w [12] folder [spring-cors] zawiera projekty, które udostępniają bazę danych w sieci za pomocą bezpiecznego dostępu, umożliwiającego dostęp międzydomenowy, np. z kodu JavaScript przeglądarki;</p>
+<ul>
+<li>[spring-cors-server-jdbc-generic] to zabezpieczona usługa internetowa umożliwiająca dostęp międzydomenowy i udostępniająca bazę danych, do której dostęp zapewnia Spring JDBC;</li>
+<li>[spring-cors-server-jpa-generic] to zabezpieczona usługa internetowa umożliwiająca dostęp międzydomenowy, udostępniająca bazę danych, do której dostęp zapewnia Spring JPA;</li>
+<li>[spring-cors-client-generic] to aplikacja internetowa umożliwiająca wysyłanie zapytań do obu powyższych usług internetowych;</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Ten kurs-samouczek, napisany przez <strong>Serge'a Tahé</strong>, jest udostępniany publicznie na warunkach licencji
+        <em>Creative Commons Uznanie autorstwa – Zakaz wykorzystania komercyjnego –
+        Na tych samych warunkach 3.0 bez zmian</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
